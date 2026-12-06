@@ -1,0 +1,659 @@
+/* ==========================================================================
+   SECTION LAYOUTS — OFFICIAL REACT BITS + UIVERSE INTEGRATION
+   ========================================================================== */
+
+/* ----- 1. Floating GlassSurface Pill Navbar ----- */
+.navbar-fixed {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  padding-inline: var(--container-px);
+  pointer-events: none;
+}
+
+.navbar-shell {
+  max-width: 1180px;
+  margin-inline: auto;
+  pointer-events: auto;
+}
+
+.navbar-glass-pill {
+  width: 100% !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+.navbar-glass-pill .glass-surface__content {
+  width: 100%;
+  padding: 0.45rem 0.65rem 0.45rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--glass-border-bright);
+  background: linear-gradient(135deg, var(--accent), #5c3118);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  gap: 2px;
+}
+
+.brand-mark span:first-child {
+  background: #ffffff;
+  border-radius: 1px;
+}
+
+.brand-mark span:last-child {
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 1px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.12em;
+}
+
+.nav-links-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav-links-row a {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) ease;
+}
+
+.nav-links-row a:hover {
+  color: var(--text-primary);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mobile-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-bright);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-glass-menu {
+  margin-top: var(--space-2);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mobile-glass-menu a.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding-inline: var(--space-2);
+  border-bottom: 1px solid var(--glass-border);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+}
+
+/* ----- 2. Hero Section (WebGL Aurora + Real Door Photo + BlurText + ShinyText + GlassSurface) ----- */
+.hero-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 7.5rem;
+  padding-bottom: 4.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.hero-backdrop-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-door-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: contrast(1.08) saturate(0.95);
+}
+
+.hero-aurora-layer {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.88;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 9, 12, 0.92) 0%, rgba(8, 9, 12, 0.62) 55%, rgba(8, 9, 12, 0.35) 100%),
+    linear-gradient(180deg, rgba(8, 9, 12, 0.35) 0%, transparent 40%, var(--bg-obsidian) 100%);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.hero-left {
+  grid-column: span 7;
+}
+
+.shiny-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border-bright);
+  backdrop-filter: blur(12px);
+  margin-bottom: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-blur-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  margin-bottom: var(--space-5);
+}
+
+.hero-subtitle {
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  max-width: 54ch;
+  margin-bottom: var(--space-8);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.hero-right {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-dossier-glass {
+  width: 100% !important;
+}
+
+.hero-dossier-glass .glass-surface__content {
+  width: 100%;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dossier-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--glass-border);
+  font-size: var(--text-sm);
+}
+
+.dossier-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dossier-item span {
+  color: var(--text-secondary);
+}
+
+/* ----- Shared Section Structure ----- */
+.section-wrap {
+  position: relative;
+  padding-block: var(--section-py);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.section-header-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.section-header-left {
+  grid-column: span 7;
+}
+
+.section-header-right {
+  grid-column: span 5;
+  color: var(--text-secondary);
+}
+
+.eyebrow-tag {
+  display: inline-block;
+  color: var(--accent-light);
+  margin-bottom: var(--space-3);
+}
+
+/* ----- 3. MagicBento Overrides ----- */
+.extraporch-bento .magic-bento__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.extraporch-bento .magic-bento__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+/* ----- 4. CircularGallery WebGL Section ----- */
+.gallery-stage-box {
+  position: relative;
+  height: 520px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  background: rgba(12, 14, 18, 0.55);
+  overflow: hidden;
+}
+
+/* ----- 5. Catalog Section (TiltedCard + SpotlightCard + Filter Pills) ----- */
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.filter-pill-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.filter-pill-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--glass-border-bright);
+}
+
+.filter-pill-btn.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(200, 125, 75, 0.9), rgba(138, 76, 40, 0.85));
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.catalog-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.catalog-card-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.catalog-tilted-overlay {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 9, 12, 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-bright);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.catalog-spot-card {
+  padding: var(--space-5) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--surface-glass) !important;
+  backdrop-filter: var(--glass-blur);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.catalog-photo-box {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--glass-border);
+}
+
+.catalog-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalog-meta-lines {
+  border-top: 1px solid var(--glass-border);
+  padding-top: var(--space-3);
+  margin-block: auto var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* ----- 6. Specifier + Silk Showroom ----- */
+.specifier-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.specifier-controls {
+  grid-column: span 7;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.glass-chip {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.glass-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--glass-border-bright);
+}
+
+.glass-chip.is-selected {
+  color: #ffffff;
+  background: rgba(200, 125, 75, 0.24);
+  border-color: var(--accent-light);
+}
+
+.floating-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.specifier-summary-col {
+  grid-column: span 5;
+  position: sticky;
+  top: 96px;
+}
+
+.silk-showroom-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.silk-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.showroom-content {
+  position: relative;
+  z-index: 2;
+}
+
+.showroom-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.showroom-card {
+  grid-column: span 5;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contact-entry {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.contact-badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border-accent);
+  background: rgba(200, 125, 75, 0.14);
+  color: var(--accent-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.contact-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-underline-offset: 3px;
+}
+
+.contact-link:hover {
+  color: var(--accent-light);
+}
+
+.map-glass-card {
+  grid-column: span 7;
+  padding: var(--space-2);
+  min-height: 440px;
+}
+
+.map-glass-card iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 424px;
+  border: 0;
+  border-radius: var(--radius-md);
+  filter: invert(92%) hue-rotate(180deg) contrast(95%) grayscale(20%);
+}
+
+/* ----- Footer ----- */
+.site-footer {
+  padding-top: 4rem;
+  padding-bottom: 2.5rem;
+  background: #050608;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: var(--space-4);
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) ease;
+}
+
+.footer-list a:hover {
+  color: var(--text-primary);
+}
+
+.footer-bar {
+  padding-top: var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1024px) {
+  .catalog-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links-row,
+  .nav-desktop-cta {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .hero-left,
+  .hero-right,
+  .section-header-left,
+  .section-header-right,
+  .specifier-controls,
+  .specifier-summary-col,
+  .showroom-card,
+  .map-glass-card {
+    grid-column: span 12;
+  }
+
+  .specifier-summary-col {
+    position: static;
+  }
+
+  .gallery-stage-box {
+    height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-cards-grid,
+  .floating-inputs-grid,
+  .footer-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-group .uiverse-btn {
+    width: 100%;
+  }
+
+  .gallery-stage-box {
+    height: 350px;
+  }
+}
